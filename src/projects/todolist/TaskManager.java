@@ -6,6 +6,7 @@ import java.util.Objects;
 
 public class TaskManager {
     private final ArrayList<Task> tasks;
+    private final String PATH = "src/projects/todolist/TaskManager.txt";
 
     public TaskManager() {
         tasks = new ArrayList<>();
@@ -61,7 +62,7 @@ public class TaskManager {
         }
     }
     public void saveToFile() {
-        try(FileWriter fileWriter = new FileWriter(Path.PATH.value());) {
+        try(FileWriter fileWriter = new FileWriter(PATH);) {
 
             for (Task task : tasks) {
                 fileWriter.write(task.getTitle() + ", " + task.getDescription() + ", " + task.isCompleted() + "\n");
@@ -73,7 +74,7 @@ public class TaskManager {
         }
     }
     public void loadFromFile() {
-        try (BufferedReader reader = new BufferedReader(new FileReader(Path.PATH.value()))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(PATH))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 try {
