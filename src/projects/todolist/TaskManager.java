@@ -60,8 +60,8 @@ public class TaskManager {
             System.out.println("Такой задачи не найдено.");
         }
     }
-    public void saveToFile(String fileName) {
-        try(FileWriter fileWriter = new FileWriter(fileName);) {
+    public void saveToFile() {
+        try(FileWriter fileWriter = new FileWriter(Path.PATH.value());) {
 
             for (Task task : tasks) {
                 fileWriter.write(task.getTitle() + ", " + task.getDescription() + ", " + task.isCompleted() + "\n");
@@ -73,7 +73,7 @@ public class TaskManager {
         }
     }
     public void loadFromFile() {
-        try (BufferedReader reader = new BufferedReader(new FileReader("src/projects/todolist/TaskManager.txt"))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(Path.PATH.value()))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 try {

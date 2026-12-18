@@ -37,7 +37,7 @@ public class Tasks {
                 case "5" -> {
                     System.out.println("Выход...");
                     isRunning = false;
-                    taskManager.saveToFile("src/Projects.Books.ToDoList/TaskManager.txt");
+                    taskManager.saveToFile();
                 }
                 default -> System.out.println("Введите корректное число!");
             }
